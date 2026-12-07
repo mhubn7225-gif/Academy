@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17283d" />
+  <meta name="description" content="مقترح مبادرة أكاديمية ممتدة لطلاب الاتجاه العام: من المعرفة إلى الثقة." />
+  <title>من المعرفة إلى الثقة | مبادرة أكاديمية</title>
+  <style>
+    :root {
+      --navy: #17283d;
+      --navy-2: #203a50;
+      --teal: #2e7772;
+      --teal-dark: #235e5a;
+      --gold: #c59a58;
+      --paper: #f5f6f3;
+      --surface: #ffffff;
+      --surface-soft: #edf2ef;
+      --ink: #1d2d3b;
+      --muted: #687681;
+      --line: #e1e7e3;
+      --shadow: 0 18px 55px rgba(23, 40, 61, .08);
+      --radius: 22px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    ::selection { background: rgba(46, 119, 114, .18); color: var(--navy); }
+
+    .reading-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      height: 3px;
+      background: transparent;
+    }
+    .reading-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #76aaa0);
+      transform-origin: right;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 251, 249, .91);
+      border-bottom: 1px solid rgba(225, 231, 227, .86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      width: min(var(--max), calc(100% - 44px));
+      min-height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: grid; place-items: center;
+      color: #f9f7f0; background: var(--navy);
+      font-size: 20px; font-weight: 700;
+      box-shadow: 0 7px 17px rgba(23, 40, 61, .15);
+    }
+    .brand-copy { display: grid; line-height: 1.35; }
+    .brand-copy strong { color: var(--navy); font-size: 13px; letter-spacing: -.2px; }
+    .brand-copy small { color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .main-nav { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      color: #62717b; font-size: 12px; font-weight: 700;
+      padding: 9px 12px; border-radius: 999px; transition: .22s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--teal-dark); background: #e9f0ed; }
+    .header-tag {
+      color: var(--teal-dark); background: #e9f0ed;
+      border: 1px solid #dce8e2; border-radius: 999px;
+      padding: 7px 12px; font-size: 10px; font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 555px;
+      background: var(--navy);
+      color: #fff;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(83, 143, 132, .26), transparent 28%),
+        radial-gradient(circle at 82% 82%, rgba(197, 154, 88, .13), transparent 29%),
+        linear-gradient(120deg, #17283d 0%, #1b3448 60%, #203c4d 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
+    }
+    .hero-inner {
+      width: min(var(--max), calc(100% - 44px));
+      min-height: 555px; margin: auto;
+      display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; gap: 48px; padding: 70px 0 76px;
+    }
+    .hero-copy { max-width: 650px; position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: #c6d9d4; font-size: 11px; font-weight: 700;
+      letter-spacing: .2px; margin-bottom: 22px;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); }
+    h1 {
+      margin: 0; color: #fbfcfa;
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.23; letter-spacing: -2px; font-weight: 800;
+    }
+    h1 span { color: #c6a36e; display: inline-block; }
+    .hero-lead {
+      max-width: 580px; color: #d2dce0; font-size: 16px;
+      line-height: 2.05; margin: 22px 0 28px;
+    }
+    .hero-actions { display: flex; gap: 11px; flex-wrap: wrap; }
+    .btn {
+      min-height: 47px; padding: 0 19px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      font-size: 12px; font-weight: 700; border: 1px solid transparent;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #d3b17a; color: #17283d; box-shadow: 0 9px 23px rgba(0,0,0,.14); }
+    .btn-primary:hover { background: #e0c18e; box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    .btn-ghost { color: #f0f4f3; border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.045); }
+    .btn-ghost:hover { background: rgba(255,255,255,.11); }
+    .hero-footnote { margin-top: 32px; color: #aebfc5; font-size: 10px; display: flex; align-items: center; gap: 9px; }
+    .hero-footnote::before { content: ""; height: 5px; width: 5px; background: #c6a36e; border-radius: 50%; }
+
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .orbit {
+      position: absolute; width: 350px; height: 350px; border: 1px solid rgba(220, 232, 225, .17);
+      border-radius: 50%; transform: rotate(-22deg);
+    }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(220, 232, 225, .12); border-radius: 50%; inset: 28px; }
+    .orbit::after { inset: 64px; }
+    .orbit-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); top: 45px; left: 48px; box-shadow: 0 0 0 8px rgba(197,154,88,.12); }
+    .concept-card {
+      position: relative; width: min(340px, 88%); padding: 27px 28px 25px;
+      color: var(--ink); background: rgba(250, 250, 247, .97);
+      border: 1px solid rgba(255,255,255,.75); border-radius: 23px;
+      box-shadow: 0 28px 70px rgba(0,0,0,.25); transform: rotate(-2deg);
+    }
+    .concept-top { display: flex; justify-content: space-between; align-items: center; color: #7c898d; font-size: 10px; }
+    .concept-index { color: var(--teal); font-weight: 800; letter-spacing: 1px; }
+    .concept-card h2 { color: var(--navy); font-size: 23px; margin: 23px 0 8px; line-height: 1.5; }
+    .concept-card p { color: var(--muted); font-size: 11px; margin: 0; }
+    .concept-divider { height: 1px; background: var(--line); margin: 22px 0 17px; }
+    .concept-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .concept-step { padding: 10px 7px; text-align: center; background: #edf2ef; color: var(--teal-dark); border-radius: 10px; font-size: 11px; font-weight: 700; }
+    .floating-note {
+      position: absolute; left: -4px; bottom: 34px; padding: 12px 15px;
+      background: rgba(39, 72, 84, .92); color: #e5eeeb;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 13px;
+      font-size: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.16);
+    }
+    .floating-note strong { display: block; font-size: 12px; color: #fff; margin-bottom: 2px; }
+    .hero-side-label { position: absolute; right: -4px; top: 35px; color: #96b4ae; font-size: 9px; letter-spacing: 1.5px; writing-mode: vertical-rl; }
+
+    .section { padding: 92px 0; }
+    .section-inner { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .section-head { max-width: 700px; margin-bottom: 34px; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .5px;
+      margin-bottom: 11px;
+    }
+    .section-kicker b { color: #aab8b1; font-size: 10px; letter-spacing: 1px; }
+    .section-title { margin: 0; color: var(--navy); font-size: clamp(27px, 3.7vw, 39px); line-height: 1.45; letter-spacing: -.8px; }
+    .section-desc { margin: 12px 0 0; color: var(--muted); font-size: 13px; max-width: 690px; line-height: 2; }
+
+    .problem-section { background: #fbfcfa; }
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .problem-card {
+      position: relative; min-height: 215px; padding: 23px 23px 22px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .problem-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #c9d9d2; }
+    .card-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; }
+    .card-num { color: #9aa8a4; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+    .card-symbol {
+      width: 35px; height: 35px; border-radius: 11px; display: grid; place-items: center;
+      color: var(--teal); background: #edf4f0;
+    }
+    .card-symbol svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .problem-card h3 { color: var(--navy); font-size: 16px; margin: 0 0 8px; line-height: 1.6; }
+    .problem-card p { color: var(--muted); font-size: 11.5px; line-height: 1.95; margin: 0; }
+
+    .solution-section { background: var(--surface-soft); }
+    .solution-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 54px; align-items: start; }
+    .solution-aside { position: sticky; top: 112px; padding-top: 8px; }
+    .solution-aside .section-desc { max-width: 390px; }
+    .aside-quote {
+      margin-top: 28px; padding: 19px 20px; border-right: 3px solid var(--gold);
+      background: rgba(255,255,255,.55); border-radius: 12px 0 0 12px;
+      color: #52636d; font-size: 12px; line-height: 2;
+    }
+    .solution-list { display: grid; gap: 10px; }
+    .solution-item {
+      display: grid; grid-template-columns: 42px 1fr; gap: 15px; align-items: start;
+      padding: 19px 19px 18px; background: rgba(255,255,255,.82);
+      border: 1px solid #e0e9e3; border-radius: 17px;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .solution-item:hover { transform: translateX(-4px); border-color: #c8d9d1; box-shadow: 0 12px 30px rgba(23,40,61,.055); }
+    .solution-number { width: 38px; height: 38px; display: grid; place-items: center; color: var(--teal-dark); background: #e8f0eb; border-radius: 12px; font-size: 12px; font-weight: 800; }
+    .solution-item h3 { font-size: 14px; color: var(--navy); margin: 0 0 4px; }
+    .solution-item p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.9; }
+
+    .flow-section { background: #fff; }
+    .flow-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 34px; }
+    .flow-step { position: relative; padding: 22px 16px 19px; border: 1px solid var(--line); border-radius: 17px; background: #fff; min-height: 150px; }
+    .flow-step:not(:last-child)::after {
+      content: ""; position: absolute; top: 34px; left: -12px; width: 14px; height: 1px; background: #b9c9c1;
+    }
+    .flow-step span { display: inline-block; color: var(--gold); font-size: 10px; font-weight: 800; margin-bottom: 16px; }
+    .flow-step h3 { font-size: 13px; color: var(--navy); margin: 0 0 7px; }
+    .flow-step p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
+    .duration-note {
+      margin-top: 17px; padding: 16px 19px; border-radius: 14px;
+      background: #f3f5f1; border: 1px solid #e5eae4;
+      color: #53636c; font-size: 11px; display: flex; align-items: center; gap: 12px;
+    }
+    .duration-note strong { color: var(--navy); white-space: nowrap; }
+    .duration-note .duration-line { width: 1px; height: 23px; background: #d2ddd6; flex: 0 0 auto; }
+
+    .impact-section { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+    .impact-section::before { content: ""; position: absolute; width: 480px; height: 480px; border: 1px solid rgba(255,255,255,.07); border-radius: 50%; left: -190px; top: -210px; box-shadow: 0 0 0 42px rgba(255,255,255,.018), 0 0 0 88px rgba(255,255,255,.015); }
+    .impact-section .section-kicker { color: #9fc4b8; }
+    .impact-section .section-kicker b { color: #718b8b; }
+    .impact-section .section-title { color: #fff; }
+    .impact-section .section-desc { color: #bdcbd0; }
+    .impact-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 38px; position: relative; }
+    .impact-card { padding: 22px 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.12); border-radius: 17px; min-height: 182px; transition: background .22s ease, transform .22s ease; }
+    .impact-card:hover { background: rgba(255,255,255,.09); transform: translateY(-4px); }
+    .impact-mark { width: 28px; height: 3px; border-radius: 5px; background: var(--gold); margin-bottom: 21px; }
+    .impact-card h3 { font-size: 14px; color: #fff; margin: 0 0 8px; }
+    .impact-card p { color: #b7c5c9; font-size: 10.5px; line-height: 1.95; margin: 0; }
+    .impact-statement {
+      position: relative; margin-top: 28px; padding: 22px 25px;
+      border: 1px solid rgba(206, 226, 217, .18); border-radius: 15px;
+      background: rgba(255,255,255,.045); color: #e4ece8; font-size: 14px; line-height: 2;
+    }
+    .impact-statement strong { color: #d8bb8d; }
+
+    .faq-section { background: #f8f9f6; }
+    .faq-layout { display: grid; grid-template-columns: .68fr 1.32fr; gap: 45px; align-items: start; }
+    .faq-intro { position: sticky; top: 110px; }
+    .faq-intro .section-desc { max-width: 330px; }
+    .faq-count { display: inline-flex; margin-top: 24px; align-items: center; gap: 8px; color: var(--teal-dark); font-weight: 800; font-size: 11px; }
+    .faq-count::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .faq-tools { display: flex; justify-content: flex-start; margin-bottom: 17px; }
+    .faq-actions { display: flex; gap: 8px; justify-content: flex-start; }
+    .text-action { border: 0; background: transparent; color: var(--teal-dark); padding: 2px 0; font-size: 10px; font-weight: 800; }
+    .text-action:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+    .faq-list { display: grid; gap: 9px; }
+    .faq-item {
+      background: #fff; border: 1px solid #e2e8e3; border-radius: 14px; overflow: clip;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .faq-item[open] { border-color: #b9d1c7; box-shadow: 0 8px 22px rgba(23,40,61,.045); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; display: grid; grid-template-columns: 32px 1fr 21px;
+      align-items: center; gap: 11px; padding: 15px 16px; color: var(--navy);
+      font-size: 12px; font-weight: 800; line-height: 1.7;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-num { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: #eef3ef; color: var(--teal); font-size: 10px; }
+    .faq-plus { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #f0f4f1; color: var(--teal-dark); font-size: 16px; font-weight: 400; transition: transform .2s ease, background .2s ease; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); background: #e2eee8; }
+    .faq-answer { padding: 0 59px 17px 23px; color: #65737b; font-size: 11px; line-height: 2.05; }
+
+    .closing-section { padding: 66px 0; background: #eef2ee; }
+    .closing-panel {
+      width: min(var(--max), calc(100% - 44px)); margin: auto;
+      padding: 36px 42px; display: flex; justify-content: space-between; align-items: center; gap: 28px;
+      border-radius: 22px; background: #e1ebe5; border: 1px solid #d5e2da;
+    }
+    .closing-panel h2 { margin: 0 0 7px; color: var(--navy); font-size: 21px; }
+    .closing-panel p { margin: 0; color: #68777a; font-size: 11px; line-height: 1.9; max-width: 650px; }
+    .closing-mark { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: var(--navy); color: #d8ba88; font-size: 24px; }
+
+    footer { background: #142337; color: #aebdc4; padding: 23px 0; }
+    .footer-inner { width: min(var(--max), calc(100% - 44px)); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 10px; }
+    .footer-credit { color: #e7ece8; font-weight: 700; }
+    .footer-note { color: #899da5; }
+    .back-top {
+      position: fixed; left: 20px; bottom: 20px; z-index: 90;
+      width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px;
+      background: var(--navy); color: #fff; display: grid; place-items: center;
+      box-shadow: 0 9px 25px rgba(23,40,61,.2); opacity: 0; pointer-events: none;
+      transform: translateY(9px); transition: .22s ease;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .reveal { opacity: 1; transform: none; }
+    .js-motion .reveal { opacity: 0; transform: translateY(17px); }
+    .js-motion .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .main-nav { gap: 1px; }
+      .nav-link { padding: 8px 9px; font-size: 11px; }
+      .header-tag { display: none; }
+      .hero-inner { gap: 20px; }
+      .hero-art { transform: scale(.9); }
+      .impact-grid { grid-template-columns: repeat(3, 1fr); }
+      .impact-card { min-height: 155px; }
+      .solution-layout { gap: 30px; }
+      .faq-layout { gap: 27px; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 128px; }
+      .header-inner { width: min(100% - 28px, var(--max)); min-height: 68px; flex-wrap: wrap; gap: 7px; padding: 10px 0 8px; }
+      .brand-mark { width: 37px; height: 37px; border-radius: 11px; }
+      .brand-copy strong { font-size: 12px; }
+      .brand-copy small { font-size: 9px; }
+      .main-nav { order: 2; width: 100%; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .nav-link { flex: 0 0 auto; padding: 6px 10px; font-size: 10px; }
+      .hero-inner { width: min(100% - 34px, var(--max)); min-height: auto; grid-template-columns: 1fr; gap: 6px; padding: 58px 0 42px; }
+      .hero-copy { max-width: none; }
+      h1 { font-size: clamp(43px, 12vw, 59px); letter-spacing: -1.5px; }
+      .hero-lead { font-size: 13px; margin: 18px 0 23px; }
+      .hero-art { min-height: 310px; transform: none; margin-top: 3px; }
+      .orbit { width: 285px; height: 285px; }
+      .concept-card { width: min(315px, 86%); padding: 22px; }
+      .concept-card h2 { font-size: 20px; margin-top: 16px; }
+      .floating-note { left: 0; bottom: 13px; }
+      .hero-side-label { right: 1px; top: 20px; }
+      .section { padding: 67px 0; }
+      .section-inner { width: min(100% - 34px, var(--max)); }
+      .section-head { margin-bottom: 25px; }
+      .section-title { font-size: 27px; }
+      .section-desc { font-size: 12px; }
+      .problem-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .problem-card { min-height: 0; padding: 17px 15px; border-radius: 16px; }
+      .card-topline { margin-bottom: 13px; }
+      .problem-card h3 { font-size: 13px; }
+      .problem-card p { font-size: 10.5px; }
+      .solution-layout { grid-template-columns: 1fr; gap: 23px; }
+      .solution-aside { position: static; }
+      .aside-quote { margin-top: 17px; }
+      .solution-item { grid-template-columns: 35px 1fr; gap: 11px; padding: 15px; }
+      .solution-number { width: 33px; height: 33px; }
+      .flow-strip { grid-template-columns: 1fr; gap: 9px; margin-top: 25px; }
+      .flow-step { min-height: 0; padding: 15px 16px; display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; }
+      .flow-step span { grid-row: span 2; margin: 2px 0 0; }
+      .flow-step h3 { margin: 0 0 3px; }
+      .flow-step p { font-size: 10px; }
+      .flow-step:not(:last-child)::after { top: auto; bottom: -10px; left: 50%; width: 1px; height: 10px; }
+      .duration-note { align-items: flex-start; flex-wrap: wrap; font-size: 10px; }
+      .impact-grid { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 26px; }
+      .impact-card { min-height: 0; padding: 17px 15px; }
+      .impact-card h3 { font-size: 13px; }
+      .impact-card p { font-size: 10px; }
+      .impact-statement { font-size: 12px; padding: 17px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+      .faq-intro { position: static; }
+      .faq-intro .section-desc { max-width: 560px; }
+      .faq-count { margin-top: 13px; }
+      .faq-item summary { grid-template-columns: 28px 1fr 20px; gap: 9px; padding: 13px 12px; font-size: 11px; }
+      .faq-num { width: 26px; height: 26px; }
+      .faq-answer { padding: 0 49px 15px 15px; font-size: 10.5px; }
+      .closing-section { padding: 43px 0; }
+      .closing-panel { width: min(100% - 34px, var(--max)); padding: 23px; gap: 16px; }
+      .closing-panel h2 { font-size: 17px; }
+      .closing-panel p { font-size: 10px; }
+      .closing-mark { width: 44px; height: 44px; border-radius: 13px; font-size: 20px; }
+      .footer-inner { width: min(100% - 34px, var(--max)); flex-direction: column; align-items: flex-start; gap: 5px; }
+      .back-top { left: 13px; bottom: 13px; width: 39px; height: 39px; }
+    }
+    @media (max-width: 390px) {
+      .problem-grid { grid-template-columns: 1fr; }
+      .problem-card { padding: 17px; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .concept-card { width: 90%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js-motion .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+
+    /* تحسين مقروئية النصوص وتوازن أحجامها على الهاتف والشاشات الكبيرة */
+    body { font-size: 17px; line-height: 1.9; }
+    .brand-mark { width: 46px; height: 46px; border-radius: 14px; }
+    .brand-mark svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .brand-copy strong { font-size: 15px; }
+    .brand-copy small { font-size: 13px; }
+    .nav-link { font-size: 14px; padding: 10px 13px; }
+    .header-tag { font-size: 12px; }
+    .eyebrow { font-size: 14px; }
+    .hero-lead { font-size: 19px; line-height: 2; }
+    .btn { font-size: 15px; min-height: 51px; }
+    .hero-footnote { font-size: 13px; }
+    .concept-top { font-size: 12px; }
+    .concept-card h2 { font-size: 25px; }
+    .concept-card p { font-size: 14px; line-height: 1.8; }
+    .concept-step { font-size: 14px; }
+    .floating-note { font-size: 12px; }
+    .floating-note strong { font-size: 14px; }
+    .hero-side-label { font-size: 10px; }
+    .section-kicker { font-size: 13px; }
+    .section-title { font-size: clamp(32px, 3.7vw, 44px); }
+    .section-desc { font-size: 16px; line-height: 2; }
+    .problem-card h3 { font-size: 19px; }
+    .problem-card p { font-size: 15px; line-height: 2; }
+    .card-num { font-size: 12px; }
+    .solution-item h3 { font-size: 18px; }
+    .solution-item p { font-size: 15px; line-height: 2; }
+    .solution-number { font-size: 14px; }
+    .aside-quote { font-size: 15px; }
+    .flow-step span { font-size: 13px; }
+    .flow-step h3 { font-size: 17px; }
+    .flow-step p { font-size: 14px; line-height: 1.9; }
+    .duration-note { font-size: 14px; line-height: 1.9; }
+    .impact-card h3 { font-size: 18px; }
+    .impact-card p { font-size: 14px; line-height: 2; }
+    .impact-statement { font-size: 17px; }
+    .faq-count { font-size: 14px; }
+    .faq-tools { display: flex; justify-content: flex-start; margin: 0 0 17px; }
+    .faq-actions { display: flex; gap: 18px; flex-wrap: wrap; }
+    .text-action { font-size: 14px; padding: 7px 0; }
+    .faq-item summary { grid-template-columns: 35px 1fr 22px; gap: 13px; padding: 18px 19px; font-size: 16px; line-height: 1.8; }
+    .faq-num { width: 32px; height: 32px; font-size: 12px; }
+    .faq-plus { width: 22px; height: 22px; font-size: 18px; }
+    .faq-answer { padding: 0 67px 20px 24px; font-size: 15.5px; line-height: 2.05; }
+    .closing-panel h2 { font-size: 25px; }
+    .closing-panel p { font-size: 15px; line-height: 2; }
+    .closing-mark { width: 66px; height: 66px; border-radius: 19px; }
+    .closing-mark svg { width: 31px; height: 31px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-inner { font-size: 13px; }
+
+    @media (max-width: 720px) {
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-mark svg { width: 22px; height: 22px; }
+      .brand-copy strong { font-size: 14px; }
+      .brand-copy small { font-size: 12px; }
+      .nav-link { font-size: 13px; padding: 7px 11px; }
+      .eyebrow { font-size: 13px; margin-bottom: 16px; }
+      .hero-lead { font-size: 16px; line-height: 1.95; }
+      .btn { font-size: 14px; }
+      .hero-footnote { font-size: 12px; }
+      .concept-top { font-size: 11px; }
+      .concept-card h2 { font-size: 22px; }
+      .concept-card p { font-size: 13px; }
+      .concept-step { font-size: 13px; }
+      .floating-note { font-size: 11px; }
+      .floating-note strong { font-size: 13px; }
+      .section { padding: 62px 0; }
+      .section-kicker { font-size: 12px; }
+      .section-title { font-size: clamp(28px, 7vw, 35px); }
+      .section-desc { font-size: 15px; line-height: 1.95; }
+      .problem-card h3 { font-size: 16px; }
+      .problem-card p { font-size: 14px; line-height: 1.9; }
+      .card-num { font-size: 11px; }
+      .solution-item h3 { font-size: 16px; }
+      .solution-item p { font-size: 14px; line-height: 1.95; }
+      .solution-number { font-size: 13px; }
+      .aside-quote { font-size: 14px; }
+      .flow-step h3 { font-size: 16px; }
+      .flow-step p { font-size: 14px; }
+      .duration-note { font-size: 13px; line-height: 1.9; }
+      .impact-card h3 { font-size: 16px; }
+      .impact-card p { font-size: 13.5px; line-height: 1.9; }
+      .impact-statement { font-size: 15px; line-height: 1.95; }
+      .faq-count { font-size: 13px; }
+      .faq-actions { gap: 16px; }
+      .text-action { font-size: 13px; }
+      .faq-item summary { grid-template-columns: 30px 1fr 20px; gap: 10px; padding: 15px 13px; font-size: 15px; line-height: 1.75; }
+      .faq-num { width: 28px; height: 28px; font-size: 11px; }
+      .faq-answer { padding: 0 53px 17px 15px; font-size: 14.5px; line-height: 1.95; }
+      .closing-panel h2 { font-size: 19px; }
+      .closing-panel p { font-size: 14px; }
+      .closing-mark { width: 48px; height: 48px; border-radius: 14px; }
+      .closing-mark svg { width: 25px; height: 25px; }
+      .footer-inner { font-size: 12px; }
+    }
+    @media (max-width: 390px) {
+      .problem-card h3 { font-size: 17px; }
+      .problem-card p { font-size: 14.5px; }
+      .faq-item summary { font-size: 14.5px; }
+      .faq-answer { font-size: 14px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="العودة إلى بداية الصفحة">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" aria-label="كتاب مفتوح">
+            <path d="M12 7.2c-2.6-2-5.6-2.1-8.2-1.1v11.2c2.7-1 5.7-.9 8.2 1.1 2.5-2 5.5-2.1 8.2-1.1V6.1c-2.6-1-5.6-.9-8.2 1.1Z" />
+            <path d="M12 7.2v11.2M6.5 9.1c1.5-.2 2.8.1 4 .8M17.5 9.1c-1.5-.2-2.8.1-4 .8" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>مبادرة أكاديمية</strong>
+          <small>الاتجاه العام</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل داخل الصفحة">
+        <a class="nav-link active" href="#overview">الفكرة</a>
+        <a class="nav-link" href="#problems">المشكلات</a>
+        <a class="nav-link" href="#solution">الحل</a>
+        <a class="nav-link" href="#impact">العائد</a>
+        <a class="nav-link" href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <span class="header-tag">مقترح قابل للتطوير</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner" id="overview">
+        <div class="hero-copy">
+          <div class="eyebrow">مقترح مبادرة طلابية · الاتجاه العام</div>
+          <h1>من المعرفة<br /><span>إلى الثقة</span></h1>
+          <p class="hero-lead">مبادرة أكاديمية ممتدة لطلاب الاتجاه العام، تهدف إلى تحويل الطالب من متلقٍ للمعلومة إلى شخص يبحث فيها ويفهمها ويشرحها ويناقشها؛ بما يعزز المشاركة والثقة والتعاون.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#solution">استكشف فكرة المبادرة <span aria-hidden="true">←</span></a>
+            <a class="btn btn-ghost" href="#faq">انتقل إلى الأسئلة الشائعة</a>
+          </div>
+          <div class="hero-footnote">تصور أولي قابل للمناقشة والتطوير وفق نظام الكلية وإمكاناتها</div>
+        </div>
+
+        <div class="hero-art" aria-label="تصور بصري لمسار التعلم والممارسة">
+          <div class="orbit"><span class="orbit-dot"></span></div>
+          <span class="hero-side-label">LEARN · PRACTICE · GROW</span>
+          <div class="concept-card">
+            <div class="concept-top"><span>مسار التجربة الأكاديمية</span><span class="concept-index">01 — 03</span></div>
+            <h2>المعرفة تصبح أقوى<br />حين نشاركها.</h2>
+            <p>من التحضير الفردي إلى العرض، ثم الحوار والتطور.</p>
+            <div class="concept-divider"></div>
+            <div class="concept-steps">
+              <div class="concept-step">افهم</div>
+              <div class="concept-step">اشرح</div>
+              <div class="concept-step">ناقش</div>
+            </div>
+          </div>
+          <div class="floating-note"><strong>مشاركة · ممارسة · تطوّر</strong>تجربة ممتدة وليست فعالية ليوم واحد</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem-section" id="problems">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="section-kicker"><b>01</b> نقطة البداية</div>
+          <h2 class="section-title">المشكلة ليست في السؤال وحده</h2>
+          <p class="section-desc">من ملاحظة طبيعة التفاعل بين طلاب الاتجاه العام، تظهر مجموعة من المشكلات المترابطة؛ لا يكفي التعامل معها بزيادة الحث على المشاركة، بل تحتاج إلى ممارسة منظمة تعالج أسبابها.</p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <div class="card-topline"><span class="card-num">01 / التفاعل</span><span class="card-symbol"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3z"/><path d="M8 10h8M8 13.5h5"/></svg></span></div>
+            <h3>ضعف المشاركة داخل المحاضرات</h3>
+            <p>رغم توجيه الأسئلة وتشجيع الدكاترة، تظل المشاركة محدودة؛ ما يشير إلى أن التشجيع وحده لا يكفي لبناء دافع وعادة للمشاركة.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="card-topline"><span class="card-num">02 / الثقة</span><span class="card-symbol"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-5.8 14.7L5 21l4-1.2A8.5 8.5 0 1 0 12 3.5Z"/><path d="M12 8v4M12 15.5h.01"/></svg></span></div>
+            <h3>الخوف من التحدث أمام الآخرين</h3>
+            <p>قد يتردد الطالب خوفًا من الخطأ أو الإحراج أو تقييم الزملاء؛ لذلك فإن مطالبته بالمشاركة فجأة قد لا تعالج المشكلة.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="card-topline"><span class="card-num">03 / الاستيعاب</span><span class="card-symbol"><svg viewBox="0 0 24 24"><path d="M4 5.5h6a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H4z"/><path d="M20 5.5h-4a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h4z"/></svg></span></div>
+            <h3>الفجوة بين الدراسة والشرح</h3>
+            <p>قد يحفظ الطالب المعلومة أو يفهم جزءًا منها، لكنه لا يستطيع تنظيمها وشرحها أو الدفاع عنها؛ وهي فجوة تتجاوز مهارة الإلقاء وحدها.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="card-topline"><span class="card-num">04 / المبادرة</span><span class="card-symbol"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><path d="m6 6 3 3m6 6 3 3m0-12-3 3m-6 6-3 3"/></svg></span></div>
+            <h3>ضعف المبادرة الذاتية</h3>
+            <p>عدم تقدم أي طالب من الاتجاه العام لمسابقة الطالب المتميز مؤشر على أن الاعتماد على التطوع والاختيار الحر وحدهما قد لا يحقق مشاركة كافية.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="card-topline"><span class="card-num">05 / الترابط</span><span class="card-symbol"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 15.5a4 4 0 0 1 6 3.5"/></svg></span></div>
+            <h3>ضعف الروابط بين الطلاب</h3>
+            <p>العلاقات محدودة ومحصورة في مجموعات صغيرة، ما يقلل فرص تبادل المعرفة والتعاون، ويضعف تكوين بيئة تعليمية متماسكة.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="card-topline"><span class="card-num">06 / الاستمرارية</span><span class="card-symbol"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/><path d="M4 4v4.5h4.5M12 7.5V12l3 2"/></svg></span></div>
+            <h3>غياب الاستمرارية</h3>
+            <p>المحاولات المنفردة قد تحقق حماسًا مؤقتًا، لكنها لا تبني عادة المشاركة ولا تضمن تطور المهارات؛ المطلوب ممارسة متكررة ومتابعة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solution-section" id="solution">
+      <div class="section-inner solution-layout">
+        <div class="solution-aside reveal">
+          <div class="section-kicker"><b>02</b> الحل المقترح</div>
+          <h2 class="section-title">نحوّل المشاركة من مطلب إلى ممارسة</h2>
+          <p class="section-desc">تنظيم مسابقة أكاديمية ممتدة على مدار العام الدراسي، تقوم على أن يبحث الطالب في موضوع من المنهج، ويفهمه، ثم يقدمه ويناقشه أمام زملائه.</p>
+          <div class="aside-quote">الهدف ليس أن يشارك الطالب مرة واحدة، بل أن يكتسب خبرة متراكمة تجعله أكثر قدرة على الشرح والمناقشة مع الوقت.</div>
+        </div>
+
+        <div class="solution-list">
+          <article class="solution-item reveal"><span class="solution-number">01</span><div><h3>اختيار أكاديمي منضبط</h3><p>يشارك كل طالب بشكل فردي، ويختار موضوعًا من أحد المقررات الستة، من قائمة موضوعات يحددها دكتور كل مقرر ويُعتمد مستواها العلمي.</p></div></article>
+          <article class="solution-item reveal"><span class="solution-number">02</span><div><h3>عرض ومناقشة</h3><p>يقدم الطالب عرضًا أمام زملائه، ثم يجيب عن أسئلتهم ويناقشهم؛ ليتدرب على الشرح والتفكير والتعبير، لا على الحفظ فقط.</p></div></article>
+          <article class="solution-item reveal"><span class="solution-number">03</span><div><h3>تدريب وتعاون متجدد</h3><p>تُتاح مجموعات تدريب ومراجعة متغيرة، حتى تتسع فرص التعاون والتعارف ولا يظل الطلاب داخل دوائرهم المعتادة.</p></div></article>
+          <article class="solution-item reveal"><span class="solution-number">04</span><div><h3>جمهور مشارك</h3><p>لا يقتصر دور بقية الطلاب على المشاهدة؛ بل يشاركون في طرح الأسئلة وتقديم التغذية الراجعة وفق ضوابط واضحة.</p></div></article>
+          <article class="solution-item reveal"><span class="solution-number">05</span><div><h3>تقييم بمعايير معلنة</h3><p>تُقيّم العروض وفق الفهم والدقة العلمية وجودة الشرح والإلقاء والمناقشة، من خلال لجنة تحكيم، لا بالتصويت أو الانطباعات الشخصية.</p></div></article>
+          <article class="solution-item reveal"><span class="solution-number">06</span><div><h3>منافسة عامة واحدة</h3><p>يكون الترتيب عامًا دون تقسيم المنافسة إلى مسابقات منفصلة حسب المقررات، مع مراعاة تقارب مستويات الموضوعات بالتنسيق مع دكاترة المواد.</p></div></article>
+          <article class="solution-item reveal"><span class="solution-number">07</span><div><h3>مشاركة متدرجة</h3><p>يبدأ التدريب بصورة تدريجية، حتى لا يتحول النشاط إلى مصدر إحراج أو ضغط على الطلاب الذين يعانون من رهبة التحدث.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow-section" id="model">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="section-kicker"><b>03</b> مسار التنفيذ</div>
+          <h2 class="section-title">تجربة ممتدة، بخطوات واضحة</h2>
+          <p class="section-desc">تُوزع المشاركة على لقاءات دورية، بدلًا من جمع جميع العروض في يوم واحد، ثم تمر المنافسة بمراحل تصفية ونهائي وتكريم.</p>
+        </div>
+        <div class="flow-strip">
+          <article class="flow-step reveal"><span>01</span><h3>اختيار الموضوع</h3><p>من قوائم الموضوعات المعتمدة في المقررات.</p></article>
+          <article class="flow-step reveal"><span>02</span><h3>التحضير والتدريب</h3><p>بحث المعلومة وتنظيمها والتدرب على عرضها.</p></article>
+          <article class="flow-step reveal"><span>03</span><h3>العرض والمناقشة</h3><p>تقديم فردي وأسئلة وملاحظات من الزملاء.</p></article>
+          <article class="flow-step reveal"><span>04</span><h3>التصفية والنهائي</h3><p>تقييم وفق معايير معلنة ومراحل محددة.</p></article>
+          <article class="flow-step reveal"><span>05</span><h3>التكريم وقياس الأثر</h3><p>إعلان النتائج ومقارنة التطور في بداية المبادرة ونهايتها.</p></article>
+        </div>
+        <div class="duration-note reveal"><strong>المدة المقترحة</strong><span class="duration-line" aria-hidden="true"></span><span>من مرحلة الإعداد في ديسمبر 2026 أو يناير 2027 حتى نهاية مايو أو بداية يونيو 2027 تقريبًا، وفق التقويم الجامعي الرسمي.</span></div>
+      </div>
+    </section>
+
+    <section class="section impact-section" id="impact">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="section-kicker"><b>04</b> العائد المتوقع</div>
+          <h2 class="section-title">قيمة تتجاوز المنافسة والجوائز</h2>
+          <p class="section-desc">المبادرة تستهدف إحداث تغيير يمكن ملاحظته وقياسه على مستوى الطالب ومجموعة الاتجاه العام والبيئة الأكاديمية.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact-card reveal"><div class="impact-mark"></div><h3>تعليميًا</h3><p>زيادة الاستيعاب من خلال البحث وإعادة تنظيم المعلومة وشرحها والإجابة عن الأسئلة.</p></article>
+          <article class="impact-card reveal"><div class="impact-mark"></div><h3>داخل المحاضرات</h3><p>تحويل المشاركة من سلوك اختياري نادر إلى مهارة يعتاد الطلاب ممارستها.</p></article>
+          <article class="impact-card reveal"><div class="impact-mark"></div><h3>شخصيًا</h3><p>بناء الثقة والقدرة على التحدث والعرض والمناقشة أمام الآخرين.</p></article>
+          <article class="impact-card reveal"><div class="impact-mark"></div><h3>اجتماعيًا</h3><p>زيادة التعارف والتعاون وتبادل الخبرات بدلًا من بقاء الطلاب في مجموعات محدودة.</p></article>
+          <article class="impact-card reveal"><div class="impact-mark"></div><h3>للكلية</h3><p>خلق بيئة أكاديمية أكثر تفاعلًا وإعداد طلاب أقدر على تمثيل الكلية في الأنشطة والمسابقات الجامعية.</p></article>
+        </div>
+        <div class="impact-statement reveal"><strong>الفكرة الأساسية:</strong> لا نريد أن نطلب من الطالب المشاركة فحسب؛ بل أن نوفر له سببًا واضحًا، وفرصة آمنة ومتدرجة للتدريب، ونظامًا يجعله يمارس ذلك باستمرار، حتى تصبح المشاركة والشرح والمناقشة جزءًا طبيعيًا من شخصيته الجامعية.</div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="section-inner faq-layout">
+        <div class="faq-intro reveal">
+          <div class="section-kicker"><b>05</b> توضيحات وتفاصيل</div>
+          <h2 class="section-title">أسئلة متوقعة،<br />وإجابات واضحة</h2>
+          <p class="section-desc">إجابات مختصرة عن أكثر التساؤلات المتوقعة حول المشاركة، والموضوعات، وآلية المنافسة، والتنفيذ، والنتائج.</p>
+          <span class="faq-count">25 سؤالًا وإجابة</span>
+        </div>
+
+        <div class="faq-content">
+          <div class="faq-tools reveal">
+            <div class="faq-actions" aria-label="التحكم في عرض الأسئلة">
+              <button class="text-action" id="openAll" type="button">فتح جميع الأسئلة</button>
+              <button class="text-action" id="closeAll" type="button">إغلاق جميع الأسئلة</button>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <details class="faq-item reveal"><summary><span class="faq-num">01</span><span>هل المشاركة إجبارية أم اختيارية؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">التوجه المقترح هو إشراك جميع طلاب الاتجاه العام، وعدم الاعتماد على التطوع وحده. لكن إلزامية المشاركة تحتاج إلى موافقة الكلية واعتمادها رسميًا، مع مراعاة الحالات التي تستدعي استثناءً أو بديلًا مناسبًا.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">02</span><span>هل يمكن ربط المشاركة أو الفوز بدرجات المقررات؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لا يتضمن المقترح ربط النشاط بدرجات المقررات. وأي إضافة من هذا النوع تحتاج إلى اعتماد رسمي من الجهات المختصة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">03</span><span>ماذا عن الطلاب الذين يعانون من الخجل أو رهبة التحدث؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">يُراعى التدرج في التدريب، بحيث لا يُطلب من الطالب الانتقال مباشرة إلى العرض أمام الجمهور دون استعداد. ويمكن توفير بدائل مناسبة للحالات التي تحتاج إلى ترتيبات خاصة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">04</span><span>هل سيستفيد الطالب الذي لا يفوز؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">نعم. الاستفادة الأساسية هي اكتساب مهارات البحث والشرح والإلقاء والمناقشة، والحصول على ملاحظات تساعد الطالب على تطوير مستواه، بصرف النظر عن ترتيبه النهائي.</div></details>
+
+            <details class="faq-item reveal"><summary><span class="faq-num">05</span><span>هل يختار الطالب موضوعًا من أي مصدر؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لا. الاختيار يكون من موضوعات المنهج، وفق قوائم يحددها دكتور كل مقرر.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">06</span><span>هل يجب أن يتساوى عدد المشاركين من المقررات الستة؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لا، لأن المنافسة عامة وليست مسابقات منفصلة حسب المقررات. ويمكن للطالب اختيار الموضوع الأنسب له من القوائم المعتمدة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">07</span><span>كيف تتحقق العدالة مع اختلاف طبيعة المقررات؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">تُعتمد الموضوعات ومستوياتها علميًا، وتُستخدم معايير موحدة للمهارات المشتركة مثل الفهم والتنظيم والشرح والمناقشة، مع مراعاة طبيعة كل مادة عند تقييم الجانب العلمي.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">08</span><span>هل يمكن أن يقدم أكثر من طالب الموضوع نفسه؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">الأفضل تقليل التكرار قدر الإمكان، لكن يمكن السماح به عند اختلاف زاوية المعالجة أو طريقة العرض، وفق قواعد الاختيار المعتمدة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">09</span><span>هل يمكن الاستعانة بمعلومات من خارج المنهج؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">نعم، بغرض التوضيح أو إضافة أمثلة ومراجع، بشرط أن يظل موضوع العرض مرتبطًا بالمنهج وأن تكون المعلومات موثوقة.</div></details>
+
+            <details class="faq-item reveal"><summary><span class="faq-num">10</span><span>لماذا لا تكون المنافسة مقسمة إلى مسابقات حسب كل مادة؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لأن الهدف هو إتاحة حرية الاختيار للطالب، وتكوين منافسة عامة تجمع طلاب الاتجاه العام، بدل تقييد كل طالب بمقرر معين أو إنشاء مسابقات صغيرة منفصلة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">11</span><span>كيف يتم تقييم الطلاب؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">وفق معايير معلنة تشمل الفهم العلمي، ودقة المعلومات، وتنظيم الأفكار، وتبسيط الشرح، والإلقاء، والإجابة عن الأسئلة، والتفكير التحليلي، والالتزام بالوقت.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">12</span><span>هل يُحسم الفوز بتصويت الطلاب؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لا يُقترح الاعتماد على التصويت الشعبي؛ لأنه قد يتأثر بالعلاقات الشخصية والمجاملة. دور الجمهور هو طرح الأسئلة وتقديم الملاحظات، بينما يعتمد الترتيب على التقييم المخصص للمنافسة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">13</span><span>هل يحصل الطالب على فرصة لتحسين أدائه؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">نعم، فالمبادرة ممتدة وليست اختبارًا من محاولة واحدة. وتسمح اللقاءات والتغذية الراجعة للطالب بالتعلم من تجربته وتحسين أدائه في المراحل التالية.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">14</span><span>هل توجد جوائز غير جوائز المراكز الأولى؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">يمكن تخصيص جوائز تقديرية لفئات مثل أفضل تطور، وأفضل تعاون، وأفضل تفاعل؛ حتى لا تنحصر قيمة المبادرة في المنافسة على المراكز فقط.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">15</span><span>هل يمكن الاعتراض على نتيجة التقييم؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">يمكن إتاحة مراجعة إجرائية عند وجود خطأ في جمع الدرجات أو تطبيق المعايير، وفق آلية واضحة تُحدد قبل بدء المنافسة.</div></details>
+
+            <details class="faq-item reveal"><summary><span class="faq-num">16</span><span>كيف يمكن تنظيم عروض نحو 40 طالبًا دون استهلاك وقت كبير؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">تُوزع العروض على لقاءات دورية، ويُحدد عدد المشاركين في كل لقاء وفق الوقت المتاح، بدل جمع جميع العروض في يوم واحد.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">17</span><span>ما المدة المناسبة للعرض؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">المقترح المبدئي من 5 إلى 7 دقائق للعرض، تليها من دقيقتين إلى 3 دقائق للأسئلة والمناقشة. ويمكن تعديل المدة وفق التجربة الأولى.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">18</span><span>كم تستغرق المبادرة؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">التصور المبدئي أن تمتد من مرحلة الإعداد في ديسمبر 2026 أو يناير 2027 حتى نهاية مايو أو بداية يونيو 2027 تقريبًا، مع ضبط المواعيد وفق التقويم الجامعي الرسمي.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">19</span><span>هل ستؤثر المبادرة على المحاضرات والامتحانات؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">يُشترط تنظيم مواعيدها بما لا يتعارض مع الدراسة، مع تخفيف النشاط أو إيقافه خلال فترات ضغط المحاضرات والامتحانات.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">20</span><span>هل تحتاج المبادرة إلى ميزانية كبيرة؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لا. يمكن تنفيذ نسخة أساسية باستخدام الإمكانات المتاحة، مثل قاعة المؤتمرات والشاشة والميكروفونات، مع الاكتفاء بشهادات تقدير وجوائز رمزية حسب المتاح.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">21</span><span>هل يتوقف التنفيذ على وجود رعاة أو تمويل خارجي؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">لا. التمويل الخارجي ليس شرطًا لبدء المبادرة، ويمكن إضافة دعم أو جوائز لاحقًا إذا توفرت جهة داعمة وموافقة الكلية.</div></details>
+
+            <details class="faq-item reveal"><summary><span class="faq-num">22</span><span>كيف يمكن معرفة أن المبادرة حققت هدفها؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">بمقارنة مستوى المشاركة والثقة في التحدث وجودة العروض قبل التنفيذ وبعده، إلى جانب متابعة تفاعل الطلاب وتعاونهم خلال فترة المبادرة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">23</span><span>هل يمكن قياس أثر المبادرة باستبيان؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">نعم. يُقترح استبيان مختصر في البداية وآخر في النهاية، لقياس التغير في ثقة الطلاب ومشاركتهم وتقييمهم لتجربتهم، مع الاستفادة من ملاحظة الأداء الفعلي لا الاكتفاء بالآراء.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">24</span><span>هل يمكن الاستفادة من التجربة في فصول أخرى؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">نعم، إذا أظهرت النتائج نجاحها، يمكن توثيق التجربة وتطوير نموذج قابل للتطبيق في اتجاهات أو أقسام أخرى، بعد الموافقات اللازمة.</div></details>
+            <details class="faq-item reveal"><summary><span class="faq-num">25</span><span>ما الذي يميز المبادرة عن مسابقة إلقاء عادية؟</span><span class="faq-plus">+</span></summary><div class="faq-answer">أنها لا تقتصر على تقديم عرض والفوز بجائزة؛ بل تربط الدراسة بالممارسة، وتجعل الطالب يبحث ويفهم ويشرح ويناقش، وتوفر له فرصًا متكررة للتدرب والتطور والتعاون مع زملائه.</div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="closing-panel reveal">
+        <div>
+          <h2>مقترح قابل للمناقشة والتطوير</h2>
+          <p>جميع التفاصيل المذكورة بوصفها مقترحات، مثل مدة العروض والجدول والجوائز وآلية المشاركة، قابلة للتطوير والاعتماد وفق نظام الكلية وإمكاناتها.</p>
+        </div>
+        <div class="closing-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.5 14.6 8l5.1 1.1-3.5 3.8.5 5.2-4.7-2-4.7 2 .5-5.2-3.5-3.8L9.4 8 12 3.5Z" />
+            <path d="m9.5 12.2 1.7 1.7 3.5-3.7" />
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-credit">إعداد وتصميم: محمود سعيد</span>
+      <span class="footer-note">مبادرة «من المعرفة إلى الثقة» · الاتجاه العام</span>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+
+  <script>
+    // تفاعلات خفيفة تعمل محليًا، دون قاعدة بيانات أو خادم.
+    (function () {
+      const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+      const openAll = document.getElementById('openAll');
+      const closeAll = document.getElementById('closeAll');
+      const backTop = document.getElementById('backTop');
+      const readingBar = document.getElementById('readingBar');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      openAll.addEventListener('click', () => faqItems.forEach((item) => { item.open = true; }));
+      closeAll.addEventListener('click', () => faqItems.forEach((item) => { item.open = false; }));
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      function updateScrollUI() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        readingBar.style.width = progress + '%';
+        backTop.classList.toggle('visible', window.scrollY > 500);
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI);
+      updateScrollUI();
+
+      if ('IntersectionObserver' in window) {
+        const sections = ['overview', 'problems', 'solution', 'impact', 'faq']
+          .map((id) => document.getElementById(id)).filter(Boolean);
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
+          });
+        }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+        sections.forEach((section) => sectionObserver.observe(section));
+      }
+    })();
+  </script>
+
+  <script type="module">
+    // Motion للظهور التدريجي عند التمرير؛ المحتوى يظل ظاهرًا إذا لم تُحمّل المكتبة.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      try {
+        import('https://cdn.jsdelivr.net/npm/motion@15.0.1/+esm').then(({ animate, inView }) => {
+          document.documentElement.classList.add('js-motion');
+
+          const heroCopy = document.querySelector('.hero-copy');
+          const heroArt = document.querySelector('.hero-art');
+          if (heroCopy) animate(heroCopy, { opacity: [0, 1], y: [17, 0] }, { duration: .7, ease: 'easeOut' });
+          if (heroArt) animate(heroArt, { opacity: [0, 1], y: [12, 0] }, { duration: .85, delay: .12, ease: 'easeOut' });
+
+          inView('.reveal', (element) => {
+            element.classList.add('is-visible');
+            animate(element, { opacity: [0, 1], y: [17, 0] }, { duration: .48, ease: 'easeOut' });
+          }, { amount: .12 });
+        }).catch(() => {
+          // عند غياب الاتصال أو تعذر تحميل المكتبة تبقى الصفحة كاملة الظهور.
+          document.documentElement.classList.remove('js-motion');
+        });
+      } catch (error) {
+        document.documentElement.classList.remove('js-motion');
+      }
+    }
+  </script>
+</body>
+</html>
